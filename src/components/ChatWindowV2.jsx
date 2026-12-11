@@ -50,7 +50,7 @@ function CardFreezeActions({ message, onSubmitCardFreeze, isDark }) {
           sx={{
             whiteSpace: 'normal',
             textAlign: 'left',
-            color: isDark ? '#ffffff' : '#111111',
+            color: isDark ? '#F1F5F9' : '#111111',
             borderColor: isDark ? '#444444' : '#d1d5db',
           }}
         >
@@ -203,10 +203,14 @@ export default function ChatWindowV2({
   })
 
   const isDark = colorMode === 'dark'
-  const cardColor = isDark ? '#000000' : '#ffffff'
-  const canvasColor = isDark ? '#0a0a0a' : '#eef1f5'
-  const textColor = isDark ? '#ffffff' : '#111111'
-  const dividerColor = isDark ? '#262626' : '#e5e7eb'
+  const cardColor = isDark ? '#121721' : '#ffffff'
+  const canvasColor = isDark ? '#0B0E14' : '#eef1f5'
+  const textColor = isDark ? '#F1F5F9' : '#111111'
+  const dividerColor = isDark ? 'rgba(255, 255, 255, 0.07)' : '#e5e7eb'
+  const headerColor = isDark ? '#151B26' : cardColor
+  const assistantBubbleColor = isDark ? '#1C2432' : '#f4f6f8'
+  const userBubbleColor = isDark ? '#E2E8F0' : '#18181b'
+  const userTextColor = isDark ? '#0F172A' : '#ffffff'
 
   useEffect(() => {
     const conversation = conversationRef.current
@@ -425,12 +429,12 @@ export default function ChatWindowV2({
           flexDirection: 'column',
           overflow: 'hidden',
           border: 1,
-          borderColor: dividerColor,
+          borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : dividerColor,
           borderRadius: 3,
           bgcolor: cardColor,
           color: textColor,
           boxShadow: isDark
-            ? '0 12px 36px rgba(0, 0, 0, 0.45)'
+            ? '0 20px 48px rgba(0, 0, 0, 0.45)'
             : '0 12px 32px rgba(0, 0, 0, 0.08)',
         }}
       >
@@ -444,10 +448,10 @@ export default function ChatWindowV2({
             justifyContent: 'space-between',
             borderBottom: 1,
             borderColor: dividerColor,
-            bgcolor: cardColor,
+            bgcolor: headerColor,
           }}
         >
-          <Typography sx={{ fontWeight: 800, letterSpacing: 0.7, color: textColor }}>
+          <Typography sx={{ fontWeight: 800, letterSpacing: 0.7, color: isDark ? '#F8FAFC' : textColor }}>
             ALBION BANK
           </Typography>
           <IconButton
@@ -470,7 +474,7 @@ export default function ChatWindowV2({
             overflowY: 'auto',
             px: 1.5,
             py: 2,
-            bgcolor: canvasColor,
+            bgcolor: cardColor,
           }}
         >
           <Stack spacing={1.5}>
@@ -498,10 +502,10 @@ export default function ChatWindowV2({
                       sx={{
                         width: 28,
                         height: 28,
-                        bgcolor: isDark ? '#161616' : '#ffffff',
+                        bgcolor: isDark ? assistantBubbleColor : '#ffffff',
                         color: textColor,
                         border: 1,
-                        borderColor: dividerColor,
+                        borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : dividerColor,
                       }}
                     >
                       <AccountBalanceWalletOutlinedIcon sx={{ fontSize: 16 }} />
@@ -513,12 +517,12 @@ export default function ChatWindowV2({
                       px: isUser ? 1.5 : 1.75,
                       py: isUser ? 1 : 1.25,
                       border: isUser ? 0 : 1,
-                      borderColor: dividerColor,
+                      borderColor: isUser ? 'transparent' : (isDark ? 'rgba(255, 255, 255, 0.06)' : dividerColor),
                       borderRadius: isUser ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
                       bgcolor: isUser
-                        ? (isDark ? '#ffffff' : '#18181b')
-                        : (isDark ? '#1c1c1e' : '#f4f6f8'),
-                      color: isUser ? (isDark ? '#000000' : '#ffffff') : textColor,
+                        ? userBubbleColor
+                        : assistantBubbleColor,
+                      color: isUser ? userTextColor : (isDark ? '#F1F5F9' : textColor),
                       overflowWrap: 'anywhere',
                     }}
                   >
@@ -590,8 +594,8 @@ export default function ChatWindowV2({
                     px: 1.5,
                     py: 1,
                     borderRadius: '18px 18px 4px 18px',
-                    bgcolor: isDark ? '#ffffff' : '#18181b',
-                    color: isDark ? '#000000' : '#ffffff',
+                    bgcolor: userBubbleColor,
+                    color: userTextColor,
                     overflowWrap: 'anywhere',
                   }}
                 >
@@ -607,10 +611,10 @@ export default function ChatWindowV2({
                   sx={{
                     width: 28,
                     height: 28,
-                    bgcolor: isDark ? '#1c1c1e' : '#f4f6f8',
+                    bgcolor: assistantBubbleColor,
                     color: textColor,
                     border: 1,
-                    borderColor: dividerColor,
+                    borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : dividerColor,
                   }}
                 >
                   <AccountBalanceWalletOutlinedIcon sx={{ fontSize: 16 }} />
@@ -621,10 +625,10 @@ export default function ChatWindowV2({
                     px: 1.75,
                     py: 1.25,
                     border: 1,
-                    borderColor: dividerColor,
+                    borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : dividerColor,
                     borderRadius: '18px 18px 18px 4px',
-                    bgcolor: isDark ? '#1c1c1e' : '#f4f6f8',
-                    color: textColor,
+                    bgcolor: assistantBubbleColor,
+                    color: isDark ? '#F1F5F9' : textColor,
                     overflowWrap: 'anywhere',
                   }}
                 >
@@ -640,10 +644,10 @@ export default function ChatWindowV2({
                   sx={{
                     width: 28,
                     height: 28,
-                    bgcolor: isDark ? '#161616' : '#ffffff',
+                    bgcolor: assistantBubbleColor,
                     color: textColor,
                     border: 1,
-                    borderColor: dividerColor,
+                    borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : dividerColor,
                   }}
                 >
                   <AccountBalanceWalletOutlinedIcon sx={{ fontSize: 16 }} />
@@ -658,10 +662,10 @@ export default function ChatWindowV2({
                     px: 1.75,
                     py: 1.25,
                     border: 1,
-                    borderColor: dividerColor,
+                    borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : dividerColor,
                     borderRadius: '18px 18px 18px 4px',
-                    bgcolor: isDark ? '#1c1c1e' : '#f4f6f8',
-                    color: textColor,
+                    bgcolor: assistantBubbleColor,
+                    color: isDark ? '#F1F5F9' : textColor,
                     '@keyframes v2Typing': {
                       '0%, 60%, 100%': { opacity: 0.35, transform: 'translateY(0)' },
                       '30%': { opacity: 1, transform: 'translateY(-3px)' },
@@ -694,7 +698,7 @@ export default function ChatWindowV2({
             py: 1.25,
             borderTop: 1,
             borderColor: dividerColor,
-            bgcolor: cardColor,
+            bgcolor: isDark ? '#151B26' : cardColor,
           }}
         >
           <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-end' }}>
@@ -710,11 +714,20 @@ export default function ChatWindowV2({
               slotProps={{ htmlInput: { 'aria-label': 'Message' } }}
               sx={{
                 '& .MuiOutlinedInput-root': {
-                  bgcolor: canvasColor,
+                  bgcolor: isDark ? '#0E131B' : canvasColor,
                   color: textColor,
                   borderRadius: 2,
                 },
-                '& .MuiOutlinedInput-notchedOutline': { borderColor: dividerColor },
+                '& .MuiOutlinedInput-notchedOutline': {
+                  borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : dividerColor,
+                },
+                '& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                  borderColor: isDark ? 'rgba(255, 255, 255, 0.22)' : undefined,
+                },
+                '& .MuiInputBase-input::placeholder, & .MuiInputBase-inputMultiline::placeholder': {
+                  color: isDark ? '#94A3B8' : undefined,
+                  opacity: isDark ? 1 : undefined,
+                },
               }}
             />
             <IconButton
@@ -725,12 +738,12 @@ export default function ChatWindowV2({
                 width: 44,
                 height: 44,
                 flexShrink: 0,
-                color: isDark ? '#000000' : '#ffffff',
-                bgcolor: isDark ? '#ffffff' : '#18181b',
-                '&:hover': { bgcolor: isDark ? '#e5e5e5' : '#27272a' },
+                color: isDark ? '#F8FAFC' : '#ffffff',
+                bgcolor: isDark ? '#334155' : '#18181b',
+                '&:hover': { bgcolor: isDark ? '#3F4F63' : '#27272a' },
                 '&.Mui-disabled': {
                   color: isDark ? '#666666' : '#a1a1aa',
-                  bgcolor: isDark ? '#1f1f1f' : '#e4e4e7',
+                  bgcolor: isDark ? '#334155' : '#e4e4e7',
                 },
               }}
             >
